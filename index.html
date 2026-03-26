@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+  <div class="header">
+    <div class="brand">Aur<span>um</span></div>
+    <div class="tag">Free Music</div>
+  </div>
+
+  <div class="search-wrap">
+    <input class="search-input" id="q" placeholder="Search artist, title…" onkeydown="if(event.key==='Enter')doSearch()">
+    <button class="search-btn" onclick="doSearch()">Search</button>
+  </div>
+
+  <div class="genres" id="genres"></div>
+
+  <div class="results" id="results">
+    <div class="empty-state">Pick a genre or search above</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="now-playing-art" id="artWrap">
+    <div class="art-placeholder">♪</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="pbar" onclick="seek(event)">
+      <div class="progress-fill" id="pfill"></div>
+    </div>
+    <div class="progress-times">
+      <span id="tCur">0:00</span>
+      <span id="tDur">0:00</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+        <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+      </svg>
+    </button>
+    <button class="ctrl-btn" onclick="prevTrack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="19 20 9 12 19 4 19 20"/>
+        <rect x="5" y="4" width="2" height="16"/>
+      </svg>
+    </button>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">
+      <svg id="playIco" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+    </button>
+    <button class="ctrl-btn" onclick="nextTrack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 4 15 12 5 20 5 4"/>
+        <rect x="17" y="4" width="2" height="16"/>
+      </svg>
+    </button>
+    <button class="ctrl-btn" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+        <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="vol-row">
+    <svg class="vol-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    </svg>
+    <input type="range" id="vol" min="0" max="100" value="80" oninput="setVol(this.value)">
+  </div>
+
+  <div class="credit">Powered by <a href="https://www.jamendo.com" target="_blank">Jamendo</a> · Free licensed music</div>
+</div>
+
+<audio id="aud"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
